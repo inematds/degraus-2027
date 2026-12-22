@@ -125,8 +125,10 @@ def conferir(pasta):
     """Devolve (ficha, degrau, {degrau: [(passou, texto)]})."""
     f, diario = ler_ficha(pasta), ler_diario(pasta)
     regras = [l for l in texto(pasta / "AGENTS.md").splitlines() if re.match(r"\s*([-*]|\d+[.)])\s+\S", l) and "<TROCAR" not in l]
-    # cada linha da prova tem de começar com OK; "Falhou", "NÃO OK" ou qualquer outra coisa segura a subida
-    prova = [l for l in texto(pasta / "prova.md").splitlines() if l.strip() and not l.startswith("#")]
+    # toda linha (menos título) tem de começar com OK, e FALHOU em qualquer lugar da prova segura a subida
+    bruta = texto(pasta / "prova.md")
+    prova = [l for l in bruta.splitlines() if l.strip() and not l.startswith("#")]
+    prova_ok = bool(prova) and "falhou" not in bruta.lower() and all(re.match(r"\s*([-*]\s+)?OK\b", l, re.I) for l in prova)
     alarme = texto(pasta / "alarme-testado.txt")
     ultimas = diario[-RODADAS_4:]
     n = dias_limpos(diario)
@@ -135,8 +137,7 @@ def conferir(pasta):
         3: [(bool(texto(pasta / f["entrega"])), f"a entrega está na pasta ({f['entrega']})"),
             (any(r["ia"] for r in diario), "o diario.csv tem pelo menos 1 rodada feita pela IA")],
         4: [(len(regras) >= 3, f"o AGENTS.md tem 3 regras ou mais, em lista (tem {len(regras)})"),
-            (bool(prova) and all(re.match(r"\s*([-*]\s+)?OK\b", l, re.I) for l in prova),
-             "na prova.md, toda linha começa com OK"),
+            (prova_ok, "na prova.md, toda linha começa com OK e nenhuma tem FALHOU"),
             (len(ultimas) == RODADAS_4 and all(limpa(r) for r in ultimas),
              f"as últimas {RODADAS_4} rodadas foram da IA, passaram na prova e não precisaram de correção")],
         5: [(n >= DIAS_5, f"{DIAS_5} dias diferentes de rodada sem correção (tem {n})"),

@@ -176,12 +176,14 @@ schtasks /create /tn "Degraus 2027" /sc daily /st 08:00 /tr "python C:\endereco\
 
 - **Rodou?** O `rotina.log`, na pasta da tarefa, ganha uma linha com data, hora e `OK`.
 - **Falhou?** Chega o aviso que você testou, e o motivo fica no `ALARME.txt`.
-- **Computador desligado não roda e não avisa.** Se faltou o `OK` do dia no `rotina.log`, foi isso.
+- **Não viu o `OK` do dia no `rotina.log`?** Procure primeiro um `FALHOU` com a data de hoje no `rotina.log` ou no `ALARME.txt`: a rodada aconteceu e falhou, e o motivo está escrito ali. Se não há nenhuma linha de hoje, a rotina nem começou: o computador estava desligado ou a agenda está errada. Nesse caso não chega aviso.
 - **Anote cada dia.** O `subiu.py` não lê a agenda; quem anota é você:
 
 ```bash
 python3 subiu.py anotar minhas-tarefas/resumo-de-pedidos --prova sim --corrigi nao --presente nao
 ```
+
+  Se a rodada falhou, troque por `--prova nao`.
 
 - **Parar:** apague a linha no `crontab -e` ou, no Windows, `schtasks /delete /tn "Degraus 2027"`.
 

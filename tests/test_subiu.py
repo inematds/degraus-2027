@@ -174,7 +174,7 @@ class Subiu(unittest.TestCase):
         for d in (1, 2, 3):
             self.rodada(d)
         self.assertEqual(self.degrau(), 4)
-        for ruim in ("OK total\nFalhou produto\n", "NÃO OK\n"):
+        for ruim in ("OK total\nFalhou produto\n", "NÃO OK\n", "OK total\n## FALHOU produto\n", "OK total | FALHOU produto\n"):
             self.g("prova.md", ruim)
             self.assertEqual(self.degrau(), 3, ruim)
 

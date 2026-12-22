@@ -18,7 +18,7 @@ O degrau é da **tarefa**, não da pessoa. Você pode ter uma tarefa no 5 e outr
 
 - **Degrau 2:** `pedido.md` preenchido.
 - **Degrau 3:** o arquivo da entrega e pelo menos uma rodada feita pela IA no `diario.csv`.
-- **Degrau 4:** três regras ou mais, em lista, no `AGENTS.md`; toda linha da `prova.md` começando com OK; as 3 últimas rodadas feitas pela IA, com prova e sem correção.
+- **Degrau 4:** três regras ou mais, em lista, no `AGENTS.md`; toda linha da `prova.md` começando com OK, sem nenhum FALHOU; as 3 últimas rodadas feitas pela IA, com prova e sem correção.
 - **Degrau 5:** 7 dias diferentes assim, o `alarme-testado.txt` e a última rodada sem você.
 
 **Uma correção faz descer.** Se você precisou corrigir, a contagem recomeça. Vale o mesmo para uma prova reprovada.
