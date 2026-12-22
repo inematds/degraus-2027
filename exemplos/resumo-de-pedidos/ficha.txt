@@ -1,0 +1,3 @@
+tarefa: resumo semanal dos pedidos (loja fictícia)
+critica: nao
+entrega: resumo.md
