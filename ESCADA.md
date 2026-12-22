@@ -14,7 +14,14 @@ O degrau é da **tarefa**, não da pessoa. Você pode ter uma tarefa no 5 e outr
 
 **Tarefa crítica para no degrau 4.** Crítica é a que mexe com dinheiro, cliente, saúde, contrato ou publicação: a IA prepara e você confere sempre.
 
-**Uma correção faz descer.** Se você precisou corrigir, a contagem recomeça.
+**O que o programa `subiu.py` olha na pasta da tarefa:**
+
+- **Degrau 2:** `pedido.md` preenchido.
+- **Degrau 3:** o arquivo da entrega e pelo menos uma rodada feita pela IA no `diario.csv`.
+- **Degrau 4:** três regras ou mais, em lista, no `AGENTS.md`; toda linha da `prova.md` começando com OK; as 3 últimas rodadas feitas pela IA, com prova e sem correção.
+- **Degrau 5:** 7 dias diferentes assim, o `alarme-testado.txt` e a última rodada sem você.
+
+**Uma correção faz descer.** Se você precisou corrigir, a contagem recomeça. Vale o mesmo para uma prova reprovada.
 
 AL1 a AL5 são os mesmos níveis dos outros kits do INEMA, como o [Saia do chat](https://github.com/inematds/saia-do-chat/blob/main/ESCADA.md).
 

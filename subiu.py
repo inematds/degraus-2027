@@ -98,6 +98,8 @@ def ler_diario(pasta):
             quem = (l["quem_fez"] or "").strip().lower()
             if quem not in ("ia", "eu"):
                 raise Erro(f"{onde}: quem_fez é ia ou eu")
+            if dia > date.today():
+                raise Erro(f"{onde}: a data {dia.isoformat()} ainda não chegou")
             linhas.append(dict(data=dia, ia=quem == "ia", prova=sim_nao(l["prova_passou"], onde),
                                corrigi=sim_nao(l["precisei_corrigir"], onde), presente=sim_nao(l["eu_estava_presente"], onde)))
     return sorted(linhas, key=lambda x: x["data"])
@@ -122,8 +124,9 @@ def dias_limpos(diario):
 def conferir(pasta):
     """Devolve (ficha, degrau, {degrau: [(passou, texto)]})."""
     f, diario = ler_ficha(pasta), ler_diario(pasta)
-    regras = [l for l in texto(pasta / "AGENTS.md").splitlines() if re.match(r"\s*[-*]\s+\S", l) and "<TROCAR" not in l]
-    prova = [l for l in texto(pasta / "prova.md").splitlines() if re.search(r"\b(OK|FALHOU)\b", l)]
+    regras = [l for l in texto(pasta / "AGENTS.md").splitlines() if re.match(r"\s*([-*]|\d+[.)])\s+\S", l) and "<TROCAR" not in l]
+    # cada linha da prova tem de começar com OK; "Falhou", "NÃO OK" ou qualquer outra coisa segura a subida
+    prova = [l for l in texto(pasta / "prova.md").splitlines() if l.strip() and not l.startswith("#")]
     alarme = texto(pasta / "alarme-testado.txt")
     ultimas = diario[-RODADAS_4:]
     n = dias_limpos(diario)
@@ -131,9 +134,9 @@ def conferir(pasta):
         2: [(preenchido(texto(pasta / "pedido.md")), "o pedido que funciona está guardado em pedido.md")],
         3: [(bool(texto(pasta / f["entrega"])), f"a entrega está na pasta ({f['entrega']})"),
             (any(r["ia"] for r in diario), "o diario.csv tem pelo menos 1 rodada feita pela IA")],
-        4: [(len(regras) >= 3, f"o AGENTS.md tem 3 regras ou mais (tem {len(regras)})"),
-            (bool(prova) and not any(re.search(r"\bFALHOU\b", l) for l in prova),
-             "a prova.md tem linhas OK e nenhuma FALHOU"),
+        4: [(len(regras) >= 3, f"o AGENTS.md tem 3 regras ou mais, em lista (tem {len(regras)})"),
+            (bool(prova) and all(re.match(r"\s*([-*]\s+)?OK\b", l, re.I) for l in prova),
+             "na prova.md, toda linha começa com OK"),
             (len(ultimas) == RODADAS_4 and all(limpa(r) for r in ultimas),
              f"as últimas {RODADAS_4} rodadas foram da IA, passaram na prova e não precisaram de correção")],
         5: [(n >= DIAS_5, f"{DIAS_5} dias diferentes de rodada sem correção (tem {n})"),
@@ -186,6 +189,8 @@ def anotar(pasta, a):
         dia = date.fromisoformat(a.data) if a.data else date.today()
     except ValueError:
         raise Erro("--data no formato AAAA-MM-DD") from None
+    if dia > date.today():
+        raise Erro(f"a data {dia.isoformat()} ainda não chegou")
     p = pasta / "diario.csv"
     atual = p.read_text(encoding="utf-8-sig") if p.is_file() else ",".join(CAMPOS) + "\n"
     if not atual.endswith("\n"):

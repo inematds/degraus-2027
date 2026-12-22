@@ -24,12 +24,13 @@ minhas-tarefas/resumo-de-pedidos/
 ├── ficha.txt            o nome da tarefa, se é crítica e que arquivo ela entrega
 ├── pedido.md            o pedido que funciona (degrau 2)
 ├── pedidos.csv          os dados da tarefa
+├── AGENTS.md            as regras que a IA segue (escritas no passo 3, exigidas no degrau 4)
 ├── resumo.md            a entrega, feita pela IA (degrau 3)
-├── AGENTS.md            as regras que a IA segue (degrau 4)
 ├── conferir.py          compara a entrega com os dados (degrau 4)
 ├── prova.md             o que o conferidor achou (degrau 4)
 ├── diario.csv           uma linha por rodada
-├── rotina.sh            a rodada que a agenda chama (degrau 5)
+├── rotina.py            a rodada que a agenda chama (degrau 5)
+├── rotina.txt           qual IA roda e como avisar você (degrau 5)
 └── alarme-testado.txt   o aviso de falha do seu teste (degrau 5)
 ```
 
@@ -50,24 +51,33 @@ cp exemplos/resumo-de-pedidos/{ficha.txt,pedido.md,pedidos.csv} minhas-tarefas/r
 python3 subiu.py ver minhas-tarefas/resumo-de-pedidos
 ```
 
-Com a sua tarefa, não copie o exemplo: preencha `ficha.txt` e cole em `pedido.md` o pedido que você já usa no chat.
+O exemplo é de uma loja fictícia, por isso a ficha diz que não é crítica. Com a sua tarefa, não copie o exemplo: preencha `ficha.txt` (a linha `entrega` é o nome do arquivo que você quer receber), cole em `pedido.md` o pedido que você já usa no chat e ponha os dados na pasta. Nos próximos comandos, troque `resumo-de-pedidos` pelo nome da sua pasta.
 
 Conferência: `Degrau 2: A IA ajuda, você copia e cola`.
 
 ## Passo 3: a IA faz na pasta (degrau 3, construindo) · 🤖 Claude Code ou Codex
 
-Abra o agente dentro de `minhas-tarefas/resumo-de-pedidos` e cole:
+Escreva três regras no `AGENTS.md`, no lugar dos `<TROCAR…>`. Para o exemplo:
 
 ```text
-Leia o pedido.md e os arquivos desta pasta. Antes de escrever, me diga o que vai fazer e que arquivos vai usar.
-Com o meu sim, faça a tarefa e grave o arquivo resumo.md neste formato, uma informação por linha:
-- Pedidos: <número>
-- Soma dos valores: R$ <número>
-- Produto que mais saiu: <produto> (<número> pedidos)
+# Regras desta tarefa
+
+- Todo número do resumo.md tem de sair de pedidos.csv.
+- Não mude o pedidos.csv.
+- O resumo.md tem três linhas, neste formato: "- Pedidos: 0", "- Soma dos valores: R$ 0" e "- Produto que mais saiu: nome (0 pedidos)".
+```
+
+Com a sua tarefa, troque as três: de onde saem os dados, o que a IA não pode mudar e o formato da entrega.
+
+Abra o agente dentro da pasta da tarefa e cole. O pedido serve para qualquer tarefa:
+
+```text
+Leia o AGENTS.md, a ficha.txt, o pedido.md e os outros arquivos desta pasta. Antes de escrever, me diga o que vai
+fazer e que arquivos vai usar. Com o meu sim, faça a tarefa e grave o arquivo que está na linha "entrega" da ficha.txt.
 Não mude nenhum outro arquivo.
 ```
 
-Leia o `resumo.md`, volte para a pasta `degraus-2027` e anote a rodada. Se você corrigiu algo, use `--corrigi sim`.
+Leia a entrega, volte para a pasta `degraus-2027` e anote a rodada. Se você corrigiu algo, use `--corrigi sim`.
 
 ```bash
 python3 subiu.py anotar minhas-tarefas/resumo-de-pedidos --prova nao --corrigi nao --presente sim
@@ -78,7 +88,7 @@ A prova ainda não existe, por isso `--prova nao`. Conferência: `Degrau 3: Cons
 
 ## Passo 4: a IA traz a prova (degrau 4, monitorando) · 🤖 agente + 🧠 você
 
-Para treinar com o exemplo, copie o conferidor pronto:
+**Com o exemplo**, copie o conferidor pronto:
 
 ```bash
 cp exemplos/resumo-de-pedidos/conferir.py minhas-tarefas/resumo-de-pedidos/
@@ -87,25 +97,17 @@ python3 minhas-tarefas/resumo-de-pedidos/conferir.py
 
 Conferência: três linhas que começam com `OK`.
 
-Com a sua tarefa, peça ao agente:
+**Com a sua tarefa**, peça ao agente, dentro da pasta dela:
 
 ```text
-Escreva um conferir.py que compara a entrega com os dados de origem e grava prova.md, uma linha por item, começando
-com OK ou FALHOU, e que sai com erro se algo falhar. Depois estrague um número da entrega de propósito, mostre que o
-conferidor diz FALHOU, e desfaça o estrago.
+Escreva um conferir.py que compara o arquivo da entrega (está na ficha.txt) com os dados de origem e grava prova.md,
+uma linha por item, começando com OK ou FALHOU. Ele sai com código 1 se algo falhar e com 0 se tudo passar. Depois
+estrague um número da entrega de propósito, mostre que o conferidor diz FALHOU, e desfaça o estrago.
 ```
 
-Escreva três regras no `AGENTS.md`, no lugar dos `<TROCAR…>`. Para o exemplo:
+Conferência: você viu o `FALHOU` no número estragado e, depois, só linhas com `OK`.
 
-```text
-# Regras desta tarefa
-
-- Todo número do resumo.md tem de sair de pedidos.csv.
-- Não mude o pedidos.csv.
-- No fim, rode o conferir.py e mostre a prova.md.
-```
-
-Agora rode a tarefa 3 vezes. Em cada uma, peça ao agente, leia **só** a `prova.md` e anote:
+Agora rode a tarefa 3 vezes. Em cada uma, peça ao agente para fazer de novo a partir dos dados, rode o `conferir.py`, leia **só** a `prova.md` e anote:
 
 ```bash
 python3 subiu.py anotar minhas-tarefas/resumo-de-pedidos --prova sim --corrigi nao --presente sim
@@ -116,49 +118,74 @@ Conferência, depois da terceira: `Degrau 4: Monitorando`. Se a tarefa é críti
 
 ## Passo 5: ela roda sem você (degrau 5) · ⚙️ agenda
 
-Use a rotina pronta do kit Saia do chat. Ela roda o agente e grava `ALARME.txt` se falhar:
+A `rotina.py` chama a IA, roda o conferidor e avisa você se algo falhar. Copie para a pasta da tarefa:
 
 ```bash
-git clone --depth 1 https://github.com/inematds/saia-do-chat ../saia-do-chat
-cp ../saia-do-chat/modelos/rotina.sh minhas-tarefas/resumo-de-pedidos/
-cd minhas-tarefas/resumo-de-pedidos
-chmod +x rotina.sh
+cp modelos/rotina.py modelos/rotina.txt minhas-tarefas/resumo-de-pedidos/
 ```
 
-Teste o alarme antes de confiar nele. Aqui, o agente é trocado por um comando que sempre falha:
-
-```bash
-PASTA="$PWD" AGENTE=false ./rotina.sh
-cat ALARME.txt
-mv ALARME.txt alarme-testado.txt
-cd ../..
-```
-
-Conferência: a linha do alarme tem `FALHOU`.
-
-Depois, abra o agente na pasta da tarefa e peça:
+Abra o `rotina.txt` e escolha:
 
 ```text
-Acrescente ao AGENTS.md uma seção "Tarefa da rotina" que manda seguir o pedido.md. No rotina.sh, depois da chamada do
-agente, rode o conferir.py; se ele sair com erro, chame a função alarme. Mostre o rotina.sh antes de gravar.
+agente: claude
+aviso: tela
+```
+
+- **agente:** `claude` (Claude Code) ou `codex` (Codex), o que você usa.
+- **aviso:** `tela` abre um aviso na tela deste computador. Para receber no celular ou no e-mail, peça ao agente um comando que envia mensagem para você e ponha esse comando no lugar de `tela`. A rotina junta a mensagem no fim dele.
+
+**Primeiro, uma rodada de verdade.** Ela chama a IA e gasta um pouco da cota da sua assinatura:
+
+```bash
+python3 minhas-tarefas/resumo-de-pedidos/rotina.py
+```
+
+Conferência: `OK: a IA fez e a prova passou.`
+
+**Depois, teste o alarme.** Este comando provoca uma falha, sem chamar a IA:
+
+```bash
+python3 minhas-tarefas/resumo-de-pedidos/rotina.py --testar-alarme
+```
+
+Conferência: o aviso apareceu **para você**, e a pasta tem o `ALARME.txt` com `FALHOU`. Só se você viu o aviso, guarde o teste:
+
+```bash
+mv minhas-tarefas/resumo-de-pedidos/ALARME.txt minhas-tarefas/resumo-de-pedidos/alarme-testado.txt
 ```
 
 ## Agenda e acompanhamento
 
-A linha do cron, para todo dia às 8 h (`crontab -e`):
+A agenda precisa do endereço completo da pasta. Este comando mostra:
 
-```text
-0 8 * * * PASTA=/caminho/da/pasta /caminho/da/pasta/rotina.sh
+```bash
+cd minhas-tarefas/resumo-de-pedidos && pwd && cd ../..
 ```
 
-No Windows, use o [rotina.bat](https://github.com/inematds/saia-do-chat/blob/main/modelos/rotina.bat) com o Agendador de Tarefas.
+**Linux e Mac.** O `cron` é a agenda do sistema. Abra com `crontab -e` e acrescente esta linha, com o endereço que apareceu no lugar de `/endereco/da/pasta`. Ela roda todo dia às 8 h:
 
-- **Rodou?** O `rotina.log`, na pasta da tarefa, ganha uma linha com data e hora.
-- **Falhou?** Aparece `ALARME.txt` na pasta. Ele não apita: olhe a pasta todo dia, ou peça ao agente para mandar esse aviso ao seu e-mail ou celular.
-- **Anote cada dia** com `--presente nao` quando ela rodou sem você. O `subiu.py` não lê a agenda: quem anota é você.
-- **Parar:** apague a linha no `crontab -e`.
+```text
+0 8 * * * python3 "/endereco/da/pasta/rotina.py"
+```
 
-Conferência, depois de 7 dias sem correção: `Degrau 5: A IA fazendo o que você fazia`.
+**Windows.** No PowerShell, com o endereço da sua pasta (não testamos no Windows; confira com a rodada de verdade e o teste do alarme antes de confiar):
+
+```text
+schtasks /create /tn "Degraus 2027" /sc daily /st 08:00 /tr "python C:\endereco\da\pasta\rotina.py"
+```
+
+- **Rodou?** O `rotina.log`, na pasta da tarefa, ganha uma linha com data, hora e `OK`.
+- **Falhou?** Chega o aviso que você testou, e o motivo fica no `ALARME.txt`.
+- **Computador desligado não roda e não avisa.** Se faltou o `OK` do dia no `rotina.log`, foi isso.
+- **Anote cada dia.** O `subiu.py` não lê a agenda; quem anota é você:
+
+```bash
+python3 subiu.py anotar minhas-tarefas/resumo-de-pedidos --prova sim --corrigi nao --presente nao
+```
+
+- **Parar:** apague a linha no `crontab -e` ou, no Windows, `schtasks /delete /tn "Degraus 2027"`.
+
+Conferência, depois de 7 dias diferentes sem correção: `Degrau 5: A IA fazendo o que você fazia`. Montar tudo cabe em um dia; comprovar o degrau 5 leva os 7.
 
 ## Quando der errado
 
@@ -167,7 +194,9 @@ Conferência, depois de 7 dias sem correção: `Degrau 5: A IA fazendo o que voc
 | `ficha.txt ainda tem <TROCAR…>` | preencha as três linhas da ficha |
 | `diario.csv, linha N: data no formato AAAA-MM-DD` | arrume a data dessa linha |
 | O degrau desceu | uma rodada precisou de correção ou não passou na prova; escreva a regra que faltou no `AGENTS.md` e recomece a contagem |
-| A rotina não acha o agente | a agenda usa um PATH menor; ponha a pasta do agente na linha `export PATH` do `rotina.sh` |
+| `não achei o programa claude` (ou `codex`) | a agenda procura programas em menos pastas que você. Peça ao agente: "ache onde o claude está instalado e acrescente essa pasta na lista caminhos da rotina.py" |
+| `O aviso não saiu neste computador` | troque a linha `aviso:` do `rotina.txt` por um comando que envia mensagem para você e repita o teste |
+| `a data … ainda não chegou` | o diário só aceita dias que já passaram, ou hoje |
 
 ## Próximos passos
 

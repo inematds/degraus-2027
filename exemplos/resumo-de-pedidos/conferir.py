@@ -14,8 +14,17 @@ produto, vezes = Counter(p["produto"] for p in pedidos).most_common(1)[0]
 
 
 def linha(comeco):
-    m = re.search(rf"^- {comeco}: (.+)$", resumo, re.M)
-    return m.group(1).strip() if m else "(linha não encontrada)"
+    achadas = re.findall(rf"^\s*[-*]?\s*{comeco}:\s*(.+)$", resumo, re.M | re.I)
+    if len(achadas) != 1:
+        return f"({len(achadas)} linhas de {comeco.lower()}; tem de ser uma só)"
+    return achadas[0].strip()
+
+
+def igual(tem, certo):
+    """R$ 215,00 e R$ 215 são o mesmo valor; maiúscula e espaço a mais não contam."""
+    def limpo(t):
+        return re.sub(r",00$", "", re.sub(r"\s+", "", t.lower()).rstrip("."))
+    return limpo(tem) == limpo(certo)
 
 
 testes = [
@@ -23,7 +32,7 @@ testes = [
     ("soma dos valores", linha("Soma dos valores"), f"R$ {sum(int(p['valor']) for p in pedidos)}"),
     ("produto que mais saiu", linha("Produto que mais saiu"), f"{produto} ({vezes} pedidos)"),
 ]
-prova = [f"{'OK' if tem == certo else 'FALHOU'} {nome}: resumo diz {tem}, o arquivo dá {certo}"
+prova = [f"{'OK' if igual(tem, certo) else 'FALHOU'} {nome}: resumo diz {tem}, o arquivo dá {certo}"
          for nome, tem, certo in testes]
 (AQUI / "prova.md").write_text("\n".join(prova) + "\n", encoding="utf-8")
 print("\n".join(prova))

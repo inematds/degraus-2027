@@ -160,6 +160,37 @@ class Subiu(unittest.TestCase):
         self.assertEqual(subprocess.run(cmd, capture_output=True).returncode, 1)
         self.assertIn("FALHOU soma", (q / "prova.md").read_text(encoding="utf-8"))
 
+    def test_conferidor_aceita_centavos_e_recusa_linha_repetida(self):
+        q = Path(self.t.name) / "ex"
+        shutil.copytree(RAIZ / "exemplos/resumo-de-pedidos", q)
+        cmd, r = [sys.executable, str(q / "conferir.py")], q / "resumo.md"
+        r.write_text(r.read_text(encoding="utf-8").replace("R$ 215", "R$ 215,00"), encoding="utf-8")
+        self.assertEqual(subprocess.run(cmd, capture_output=True).returncode, 0)
+        r.write_text(r.read_text(encoding="utf-8") + "- Pedidos: 999\n", encoding="utf-8")
+        self.assertEqual(subprocess.run(cmd, capture_output=True).returncode, 1)
+
+    def test_prova_com_falhou_minusculo_ou_nao_ok_segura(self):
+        self.ate4()
+        for d in (1, 2, 3):
+            self.rodada(d)
+        self.assertEqual(self.degrau(), 4)
+        for ruim in ("OK total\nFalhou produto\n", "NÃO OK\n"):
+            self.g("prova.md", ruim)
+            self.assertEqual(self.degrau(), 3, ruim)
+
+    def test_data_futura_recusada(self):
+        c, s = rodar("anotar", self.p, "--data", "2099-01-01", "--prova", "sim", "--corrigi", "nao", "--presente", "nao")
+        self.assertEqual(c, 2)
+        self.g("diario.csv", ",".join(subiu.CAMPOS) + "\n2099-01-01,ia,sim,nao,nao\n")
+        self.assertEqual(rodar("ver", self.p)[0], 2)
+
+    def test_regras_numeradas_valem(self):
+        self.ate4()
+        self.g("AGENTS.md", "1. a\n2. b\n3) c\n")
+        for d in (1, 2, 3):
+            self.rodada(d)
+        self.assertEqual(self.degrau(), 4)
+
     def test_escada(self):
         c, s = rodar("escada")
         self.assertEqual(c, 0)

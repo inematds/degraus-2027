@@ -448,12 +448,13 @@
 <p class="num">Degrau 5</p>
 <h3>A IA fazendo o que você fazia</h3>
 <p class="bom">Roda no horário e só chama se falhar.</p>
-<p><b>Exercício:</b> ponha a tarefa na agenda do computador e provoque uma falha, para ver o aviso chegar. Só depois deixe rodar sem você.</p>
+<p><b>Exercício:</b> ponha a tarefa na agenda do computador e provoque uma falha, para ver o aviso chegar. O kit mostra o aviso na tela do computador; para receber no celular, a sua IA configura com você.</p>
 <p class="analogia"><b>Subiu quando:</b> foram 7 dias diferentes sem correção, o alarme foi testado e a última rodada aconteceu sem você por perto.</p>
 <ul class="chips"><li>Aula: <a href="https://inematds.github.io/do-chat-ao-agente-redes-v72/aulas/agenda-e-portao/" target="_blank" rel="noopener">Agenda com portão</a></li><li>Aula: <a href="https://inematds.github.io/do-chat-ao-agente-filas-v72/aulas/dia-seguinte/" target="_blank" rel="noopener">O dia seguinte</a></li></ul>
 </div>
 </article>
 </div>
+<p class="mut" style="margin-top:34px">No celular, deslize a tabela para comparar os quatro degraus.</p>
 <div class="tabela-wrap">
 <table class="tabela">
 <thead><tr><th></th><th>Degrau 2</th><th>Degrau 3</th><th>Degrau 4</th><th>Degrau 5</th></tr></thead>
@@ -512,7 +513,7 @@
 <div class="tres-c">
 <div class="bloco"><h3>🧠 IA por assinatura</h3><p class="mut">Explica o kit, faz a sua tarefa e escreve o conferidor. Gasta a cota, o limite de uso que já vem no seu plano.</p></div>
 <div class="bloco"><h3>⚙️ Programa na sua máquina</h3><p class="mut">Cria a pasta, anota as rodadas, confere a prova e diz o degrau. Não gasta cota nem usa internet.</p></div>
-<div class="bloco"><h3>🔌 API de serviço</h3><p class="mut">Nenhuma. O kit não pede chave nem conta em outro serviço.</p></div>
+<div class="bloco"><h3>🔌 API de serviço</h3><p class="mut">Nenhuma. API é a porta por onde um programa usa um serviço de outra empresa. O kit não pede chave nem conta.</p></div>
 </div>
 <table class="tabela">
 <tr><th>Etapa</th><th>Quem faz</th><th>O que gasta</th><th>Onde se troca o modelo</th></tr>
@@ -520,9 +521,9 @@
 <tr><td>Fazer a tarefa e escrever o conferidor</td><td>🧠 a sua IA</td><td>cota da assinatura</td><td>na própria IA; o kit não fixa modelo</td></tr>
 <tr><td>Conferir a prova</td><td>⚙️ programa</td><td>nada</td><td>não usa modelo</td></tr>
 <tr><td>Dizer o degrau, "Subiu?"</td><td>⚙️ programa</td><td>nada</td><td>não usa modelo</td></tr>
-<tr><td>Rodar no horário, no degrau 5</td><td>⚙️ agenda, que chama 🧠 a sua IA</td><td>cota da assinatura a cada rodada</td><td>a variável <code>AGENTE</code> da rotina escolhe qual IA roda</td></tr>
+<tr><td>Rodar no horário, no degrau 5</td><td>⚙️ agenda, que chama 🧠 a sua IA</td><td>cota da assinatura a cada rodada</td><td>a linha <code>agente</code> da rotina escolhe qual IA roda; o modelo é o dela</td></tr>
 </table>
-<p class="sub">A variável <code>AGENTE</code> fica no arquivo da rotina, na pasta da sua tarefa.</p>
+<p class="sub">A linha <code>agente</code> fica no arquivo <code>rotina.txt</code>, na pasta da sua tarefa. O kit não fixa modelo em lugar nenhum.</p>
 </div></section>
 
 <section id="precisa"><div class="wrap">
@@ -552,7 +553,7 @@
 <p class="kicker">Na prática</p>
 <h2>Para começar, cole este pedido na sua IA</h2>
 <ol class="tres">
-<li><p>Abra o Claude Code ou o Codex numa pasta sua.</p></li>
+<li><p>Abra o Claude Code ou o Codex numa pasta sua. <b>Nunca usou?</b> Faça antes duas aulas curtas: <a href="https://inematds.github.io/do-chat-ao-agente-terminal-v72/aulas/terminal/" target="_blank" rel="noopener">abrir o terminal</a>, a janela em que se digita (15 min), e <a href="https://inematds.github.io/do-chat-ao-agente-terminal-v72/aulas/instalar/" target="_blank" rel="noopener">instalar e entrar com a sua conta</a> (18 min).</p></li>
 <li><p>Cole o pedido. A IA explica os degraus e pergunta quais tarefas você mais repete.</p></li>
 <li><p>Escolha uma, diga sim e faça um passo por vez. No fim de cada degrau, ela mostra se você subiu.</p></li>
 </ol>
@@ -583,7 +584,7 @@
 <p class="kicker">Medido</p>
 <h2>O que foi conferido no kit</h2>
 <div class="numeros">
-<div class="numero"><b>20 de 20</b><span>testes automáticos passando em 22/12/2026: cada degrau, o que segura a subida, a tarefa crítica e os erros de preenchimento.</span></div>
+<div class="numero"><b>29 de 29</b><span>testes automáticos passando em 22/12/2026: cada degrau, o que segura a subida, a tarefa crítica, os erros de preenchimento e o alarme.</span></div>
 <div class="numero"><b>3 rodadas</b><span>seguidas, com a prova certa e sem correção, é o que o kit pede para o degrau 4.</span></div>
 <div class="numero"><b>7 dias</b><span>diferentes sem correção, mais o alarme testado, é o que ele pede para o degrau 5.</span></div>
 </div>
@@ -598,7 +599,7 @@
 <details><summary>Custa alguma coisa?</summary><p>O kit é grátis e aberto. A IA que faz a tarefa usa a sua assinatura do Claude ou do ChatGPT.</p></details>
 <details><summary>Subi e depois precisei corrigir. E agora?</summary><p>A tarefa desce e a contagem recomeça. Escreva a regra que faltou e rode de novo. É assim que ela fica confiável.</p></details>
 <details><summary>Preciso fazer o curso inteiro antes?</summary><p>Não. Cada degrau aponta a aula que ajuda naquela subida. Se quiser a formação completa, comece pela <a href="https://inematds.github.io/do-chat-ao-agente-v72/" target="_blank" rel="noopener">visão geral do Do chat ao agente</a>.</p></details>
-<details><summary>O computador precisa ficar ligado no degrau 5?</summary><p>No horário da tarefa, sim. A agenda roda no computador em que você a colocou.</p></details>
+<details><summary>O computador precisa ficar ligado no degrau 5?</summary><p>No horário da tarefa, sim. A agenda roda no computador em que você a colocou. Desligado, ele não faz a tarefa nem avisa.</p></details>
 </div>
 </div></div></section>
 
