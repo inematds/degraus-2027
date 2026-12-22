@@ -17,7 +17,7 @@ Full guide (landing page and walkthrough, without commands) **https://inematds.g
 Never opened Claude Code or Codex? Start with two short lessons on [opening the terminal](https://inematds.github.io/do-chat-ao-agente-terminal-v72/en/aulas/terminal/) and [installing the tool and signing in](https://inematds.github.io/do-chat-ao-agente-terminal-v72/en/aulas/instalar/). Then open either tool in one of your folders and paste this prompt.
 
 ```text
-Read the repository at https://github.com/inematds/degraus-2027 (the README, ESCADA.md, and PLAYBOOK.md). Explain steps 2, 3, 4, and 5 in plain language. Don’t install or change anything until I say yes. Then ask me which three tasks I do most often with AI. Tell me what step each task is at today and help me pick one to move up. Once I say yes, download the kit into one of my folders, run the tests, create the task folder, and guide me through the playbook one step at a time. Wait for me to respond before moving on. At the end of each step, run subiu.py ver and show me whether I moved up, what’s left, and the link to the lesson. If the task involves money, a customer, health, a contract, or publishing, stop at step 4. Don’t schedule, publish, or pay for anything until I say yes.
+Read the repository at https://github.com/inematds/degraus-2027 (README.en.md, ESCADA.en.md, and PLAYBOOK.en.md). Explain steps 2, 3, 4, and 5 in plain language. Don’t install or change anything until I say yes. Then ask me which three tasks I do most often with AI. Tell me what step each task is at today and help me pick one to move up. Once I say yes, download the kit into one of my folders, run the tests, create the task folder, and guide me through the playbook one step at a time. Wait for me to respond before moving on. At the end of each step, run subiu.py ver --idioma en and show me whether I moved up, what’s left, and the link to the lesson. If the task involves money, a customer, health, a contract, or publishing, stop at step 4. Don’t schedule, publish, or pay for anything until I say yes.
 ```
 
 ## Three ways to use it
@@ -57,7 +57,7 @@ The example uses a fictional store. It stays at step 3 to show you what’s miss
 | `PLAYBOOK.md` | Takes you from an empty folder to a task that runs on its own |
 | `exemplos/resumo-de-pedidos/` | Contains a sample task and its checker |
 | `modelos/rotina.py` | Runs the step 5 task, calls the AI, checks the result, and alerts you if the run fails |
-| `tests/` | Includes 29 tests covering each step, what blocks progress, critical tasks, input errors, the checker, and the routine with a fake AI |
+| `tests/` | Includes 30 tests covering each step, what blocks progress, critical tasks, input errors, the checker, and the routine with a fake AI |
 
 ```bash
 python3 -m unittest discover -s tests
@@ -73,7 +73,7 @@ python3 -m unittest discover -s tests
 | 4 | Have the AI produce the evidence, then review only that evidence (step 4) | `python3 conferir.py` in the task folder | 🤖 agent · ⚙️ script |
 | 5 | Schedule the task and test the alert (step 5, with critical tasks capped at step 4) | `rotina.py` + your system scheduler | ⚙️ scheduler |
 | 6 | Log each run | `python3 subiu.py anotar <pasta> --prova sim --corrigi nao --presente sim` | 🧠 you |
-| 7 | Check your current step and find the next lesson | `python3 subiu.py ver <pasta>` | ⚙️ script |
+| 7 | Check your current step and find the next lesson | `python3 subiu.py ver <pasta> --idioma en` | ⚙️ script |
 
 ---
 

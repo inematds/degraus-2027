@@ -55,7 +55,7 @@ O exemplo, de uma loja fictícia, está no degrau 3 de propósito, para mostrar 
 | `PLAYBOOK.md` | da pasta vazia à tarefa que roda sozinha |
 | `exemplos/resumo-de-pedidos/` | uma tarefa de exemplo, com o conferidor |
 | `modelos/rotina.py` | a rodada do degrau 5: chama a IA, confere e avisa se falhar |
-| `tests/` | 29 testes: cada degrau, o que segura a subida, a tarefa crítica, erros de preenchimento, o conferidor e a rotina (com uma IA de mentira) |
+| `tests/` | 30 testes: cada degrau, o que segura a subida, a tarefa crítica, erros de preenchimento, o conferidor e a rotina (com uma IA de mentira) |
 
 ```bash
 python3 -m unittest discover -s tests

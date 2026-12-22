@@ -17,7 +17,7 @@ La guía completa incluye una página de presentación y el paso a paso sin coma
 ¿Nunca has abierto Claude Code ni Codex? Empieza con dos lecciones cortas. [Abre la terminal](https://inematds.github.io/do-chat-ao-agente-terminal-v72/es/aulas/terminal/) e [instala la herramienta e inicia sesión con tu cuenta](https://inematds.github.io/do-chat-ao-agente-terminal-v72/es/aulas/instalar/). Luego abre Claude Code o Codex en una carpeta tuya y pega lo siguiente.
 
 ```text
-Lee el repositorio https://github.com/inematds/degraus-2027 (el README, ESCADA.md y PLAYBOOK.md). Explícame con palabras sencillas los escalones 2, 3, 4 y 5. No instales ni cambies nada hasta que te diga que sí. Luego pregúntame cuáles son las tres tareas que más repito con IA, dime en qué escalón está cada una hoy y ayúdame a elegir una para subir de escalón. Cuando te diga que sí, descarga el kit en una carpeta mía, ejecuta las pruebas, crea la carpeta de la tarea y guíame por el playbook un paso a la vez. Espera mi respuesta antes de seguir. Al final de cada escalón, ejecuta subiu.py ver y muéstrame si subí, qué falta y el enlace a la lección. Si la tarea implica dinero, clientes, salud, contratos o publicaciones, detente en el escalón 4. No programes, publiques ni pagues nada hasta que te diga que sí.
+Lee el repositorio https://github.com/inematds/degraus-2027 (README.es.md, ESCADA.es.md y PLAYBOOK.es.md). Explícame con palabras sencillas los escalones 2, 3, 4 y 5. No instales ni cambies nada hasta que te diga que sí. Luego pregúntame cuáles son las tres tareas que más repito con IA, dime en qué escalón está cada una hoy y ayúdame a elegir una para subir de escalón. Cuando te diga que sí, descarga el kit en una carpeta mía, ejecuta las pruebas, crea la carpeta de la tarea y guíame por el playbook un paso a la vez. Espera mi respuesta antes de seguir. Al final de cada escalón, ejecuta subiu.py ver --idioma es y muéstrame si subí, qué falta y el enlace a la lección. Si la tarea implica dinero, clientes, salud, contratos o publicaciones, detente en el escalón 4. No programes, publiques ni pagues nada hasta que te diga que sí.
 ```
 
 ## Las tres perspectivas
@@ -57,7 +57,7 @@ El ejemplo es de una tienda ficticia y se queda en el escalón 3 a propósito, p
 | `PLAYBOOK.md` | Desde una carpeta vacía hasta una tarea que se ejecuta sola |
 | `exemplos/resumo-de-pedidos/` | Una tarea de ejemplo con su script de verificación |
 | `modelos/rotina.py` | Ejecuta la tarea del escalón 5. Llama a la IA, verifica el resultado y avisa si algo falla |
-| `tests/` | 29 pruebas que cubren cada escalón, lo que impide subir, las tareas críticas, los errores al llenar la ficha, el script de verificación y la rutina con una IA simulada |
+| `tests/` | 30 pruebas que cubren cada escalón, lo que impide subir, las tareas críticas, los errores al llenar la ficha, el script de verificación y la rutina con una IA simulada |
 
 ```bash
 python3 -m unittest discover -s tests
@@ -73,7 +73,7 @@ python3 -m unittest discover -s tests
 | 4 | La IA presenta la evidencia y tú revisas solo esa evidencia (escalón 4) | `python3 conferir.py` en la carpeta de la tarea | 🤖 Agente · ⚙️ Script |
 | 5 | Programa la tarea y prueba la alerta (escalón 5, con un máximo de 4 para las tareas críticas) | `rotina.py` + el programador de tareas del sistema | ⚙️ Programador de tareas |
 | 6 | Registra cada ejecución | `python3 subiu.py anotar <pasta> --prova sim --corrigi nao --presente sim` | 🧠 Tú |
-| 7 | Consulta tu escalón y la próxima lección | `python3 subiu.py ver <pasta>` | ⚙️ Script |
+| 7 | Consulta tu escalón y la próxima lección | `python3 subiu.py ver <pasta> --idioma es` | ⚙️ Script |
 
 ---
 

@@ -4,6 +4,7 @@
   python3 subiu.py escada                      mostra os degraus e a aula de cada subida
   python3 subiu.py novo minhas-tarefas/<nome>  cria a pasta da tarefa com os modelos
   python3 subiu.py ver <pasta>                 diz o degrau, o que falta e a próxima aula
+  python3 subiu.py ver <pasta> --idioma en     o mesmo, com as aulas em inglês (es: espanhol)
   python3 subiu.py anotar <pasta> --prova sim --corrigi nao --presente sim [--quem ia] [--data AAAA-MM-DD]
 
 O programa confere se a prova existe e tem a forma certa. Ele não julga se o trabalho ficou bom: isso é com você.
@@ -152,7 +153,12 @@ def conferir(pasta):
     return f, degrau, testes
 
 
-def mostrar(pasta):
+def link(url, idioma):
+    """As aulas existem em português, inglês (en/) e espanhol (es/)."""
+    return url if idioma == "pt" else url.replace("/aulas/", f"/{idioma}/aulas/")
+
+
+def mostrar(pasta, idioma="pt"):
     f, degrau, testes = conferir(pasta)
     nome, onde = DEGRAUS[degrau]
     print(f"Tarefa: {f['tarefa']}\nDegrau {degrau}: {nome} ({onde})\n")
@@ -168,7 +174,7 @@ def mostrar(pasta):
         print(f"  [{'OK' if ok else 'falta'}] {t}")
     print("\nAula que ajuda:")
     for t, u in AULAS[alvo]:
-        print(f"  {t}: {u}")
+        print(f"  {t}: {link(u, idioma)}")
     return 0
 
 
@@ -201,11 +207,11 @@ def anotar(pasta, a):
     return 0
 
 
-def escada():
+def escada(idioma="pt"):
     for d, (nome, onde) in DEGRAUS.items():
         print(f"Degrau {d}: {nome} ({onde})")
         for t, u in AULAS.get(d, []):
-            print(f"    para chegar aqui: {t}: {u}")
+            print(f"    para chegar aqui: {t}: {link(u, idioma)}")
     print("\nO degrau é da tarefa, não da pessoa. Tarefa crítica para no degrau 4.")
     return 0
 
@@ -213,9 +219,11 @@ def escada():
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Diz em que degrau da escada uma tarefa sua está.")
     sub = ap.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("escada", help="mostra os degraus e as aulas")
+    comum = argparse.ArgumentParser(add_help=False)
+    comum.add_argument("--idioma", choices=["pt", "en", "es"], default="pt", help="idioma das aulas nos links")
+    sub.add_parser("escada", help="mostra os degraus e as aulas", parents=[comum])
     for c, h in (("novo", "cria a pasta da tarefa"), ("ver", "diz o degrau e o que falta"), ("anotar", "registra uma rodada")):
-        s = sub.add_parser(c, help=h)
+        s = sub.add_parser(c, help=h, parents=[comum] if c == "ver" else [])
         s.add_argument("pasta", type=Path)
     s.add_argument("--quem", choices=["ia", "eu"], default="ia")
     for o in ("prova", "corrigi", "presente"):
@@ -224,10 +232,10 @@ def main(argv=None):
     a = ap.parse_args(argv)
     try:
         if a.cmd == "escada":
-            return escada()
+            return escada(a.idioma)
         if a.cmd == "novo":
             return novo(a.pasta)
-        return mostrar(a.pasta) if a.cmd == "ver" else anotar(a.pasta, a)
+        return mostrar(a.pasta, a.idioma) if a.cmd == "ver" else anotar(a.pasta, a)
     except Erro as e:
         print(f"Atenção: {e}", file=sys.stderr)
         return 2

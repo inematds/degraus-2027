@@ -21,7 +21,7 @@ Each **task** has its own step. You can have one task at step 5 and another at s
 - **Step 4** requires at least three rules listed in `AGENTS.md`, every line in `prova.md` to start with OK with no FALHOU anywhere, and the last 3 runs to have been completed by AI, with evidence and without corrections.
 - **Step 5** requires 7 different days of runs that meet those conditions, the `alarme-testado.txt` file, and a final run while you were away.
 
-**One correction moves the task down a step.** If you have to make a correction, the count starts over. The same goes for a failed check.
+**One correction moves the task down.** It can drop more than one step. If you have to make a correction, the count starts over. The same goes for a failed check.
 
 AL1 through AL5 are the same levels used in other INEMA kits, such as [Saia do chat](https://github.com/inematds/saia-do-chat/blob/main/ESCADA.md).
 

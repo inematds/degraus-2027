@@ -191,6 +191,11 @@ class Subiu(unittest.TestCase):
             self.rodada(d)
         self.assertEqual(self.degrau(), 4)
 
+    def test_idioma_troca_o_link_da_aula(self):
+        c, t = rodar("ver", RAIZ / "exemplos/resumo-de-pedidos", "--idioma", "en")
+        self.assertEqual(c, 0)
+        self.assertIn("-terminal-v72/en/aulas/agents-md/", t)
+
     def test_escada(self):
         c, s = rodar("escada")
         self.assertEqual(c, 0)
