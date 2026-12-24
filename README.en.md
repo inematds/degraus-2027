@@ -34,6 +34,25 @@ Read the repository at https://github.com/inematds/degraus-2027 (README.en.md, E
 - The kit can’t judge the quality of the work or spot mistakes in your log.
 - You set up the schedule yourself in step 5 of the playbook.
 
+## What’s in the kit
+
+This kit helps you take a task from copying and pasting to having the AI handle it on its own, one step at a time, and see when you’ve moved up. Here’s what you get:
+
+**The main pieces**
+
+- **["Subiu?" test](subiu.py)**: checks your task folder and shows your current step, what you still need to reach the next one, and which lesson can help.
+- **[Task folder with templates](subiu.py)**: creates a folder with templates for your task description, prompt, rules, and run log.
+- **[Run log](subiu.py)**: records who did the task each time it ran, whether it passed the test, whether you fixed anything, and whether you were there to watch.
+- **[The ladder from step 2 to step 5](ESCADA.en.md)**: explains who does what at each step, how to tell when you’ve moved up, and which lesson helps you get to the next step.
+- **[Scheduled routine with alerts](modelos/rotina.py)**: calls the AI, runs the checker for your task, and tries to alert you if anything fails. You turn on the schedule.
+
+**What else is included**
+
+- **[Walkthrough with ready-to-use prompts](PLAYBOOK.en.md)**: guides you from an empty folder to a scheduled task, with prompts to paste into the AI and a check at each step.
+- **[Example task](exemplos/resumo-de-pedidos)**: shows an order summary for a fictional store at step 3 so you can see what’s missing before it can move up to step 4.
+- **[Example checker](exemplos/resumo-de-pedidos/conferir.py)**: compares the summary with the data and reports each result in Portuguese as "OK" or "FALHOU". The AI writes a checker for your own task.
+- **[Kit tests](tests)**: use a mock AI to check that the "Subiu?" test, the example checker, and the scheduled routine work.
+
 ---
 
 ## Technical setup

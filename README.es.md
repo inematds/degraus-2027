@@ -34,6 +34,25 @@ Lee el repositorio https://github.com/inematds/degraus-2027 (README.es.md, ESCAD
 - El kit verifica que haya evidencia. La calidad del trabajo y la exactitud de tus anotaciones quedan a tu criterio.
 - Para programar la tarea, sigue el paso 5 del playbook.
 
+## Qué incluye el kit
+
+Este kit te ayuda a pasar de copiar y pegar a dejar que la IA haga una tarea tuya por su cuenta, un escalón a la vez, y a comprobar si de verdad subiste. Para eso, recibes lo siguiente:
+
+**Las piezas principales**
+
+- **[Prueba "Subiu?"](subiu.py)**: revisa la carpeta de tu tarea y te dice en qué escalón está, qué falta para pasar al siguiente y qué lección te ayuda a subir.
+- **[Carpeta de la tarea con plantillas](subiu.py)**: crea una carpeta con una ficha, una instrucción, reglas y un registro para que los completes con los datos de tu tarea.
+- **[Registro de las rondas](subiu.py)**: deja constancia de quién hizo la tarea en cada ronda, si pasó la prueba, si tuviste que corregir algo y si estuviste presente.
+- **[Escalera del escalón 2 al 5](ESCADA.es.md)**: explica quién hace qué en cada escalón, cómo comprobar si subiste y qué lección te ayuda a pasar al siguiente.
+- **[Rutina con alerta](modelos/rotina.py)**: llama a la IA, ejecuta el verificador de la tarea e intenta avisarte si algo falla. Tú activas la programación.
+
+**Qué más incluye**
+
+- **[Paso a paso con instrucciones listas para usar](PLAYBOOK.es.md)**: te guía desde la carpeta vacía hasta que la tarea queda programada, con textos para pegar en la IA y una comprobación en cada paso.
+- **[Tarea de ejemplo](exemplos/resumo-de-pedidos)**: muestra el resumen de los pedidos de una tienda ficticia en el escalón 3 para que veas qué falta para pasar al 4.
+- **[Verificador del ejemplo](exemplos/resumo-de-pedidos/conferir.py)**: compara el resumen con los datos y escribe, en portugués, "OK" o "FALHOU" en cada punto que revisa. Para tu tarea, la IA escribe otro verificador.
+- **[Pruebas del kit](tests)**: usan una IA simulada para comprobar que funcionan la prueba "Subiu?", el verificador del ejemplo y la rutina.
+
 ---
 
 ## Instalación técnica

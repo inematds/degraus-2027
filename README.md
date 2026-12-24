@@ -34,6 +34,25 @@ Leia o repositório https://github.com/inematds/degraus-2027 (o README, a ESCADA
 - Não julga se o trabalho ficou bom, nem descobre se você anotou errado no diário.
 - Não agenda nada sozinho. A agenda é o passo 5 do playbook.
 
+## O que vem no kit
+
+Este kit serve para levar uma tarefa sua do copiar e colar até a IA fazer sozinha, um degrau por vez, sabendo em cada um se você subiu mesmo. Para isso, você recebe:
+
+**As peças principais**
+
+- **[Teste "Subiu?"](subiu.py)**: olha a pasta da sua tarefa e mostra o degrau em que ela está, o que falta para o próximo e a aula que ajuda.
+- **[Pasta da tarefa com modelos](subiu.py)**: cria uma pasta com ficha, pedido, regras e diário para você preencher com a sua tarefa.
+- **[Diário das rodadas](subiu.py)**: anota cada rodada: quem fez, se passou na prova, se você corrigiu e se estava por perto.
+- **[Escada do degrau 2 ao 5](ESCADA.md)**: explica quem faz o quê em cada degrau, como saber que subiu e qual aula ajuda em cada subida.
+- **[Rotina com alarme](modelos/rotina.py)**: chama a IA, roda o conferidor da tarefa e tenta avisar você se algo falhar. Quem liga a agenda é você.
+
+**O que vem junto**
+
+- **[Passo a passo com pedidos prontos](PLAYBOOK.md)**: guia você da pasta vazia à tarefa agendada, com textos para colar na IA e uma conferência em cada passo.
+- **[Tarefa de exemplo](exemplos/resumo-de-pedidos)**: mostra o resumo de pedidos de uma loja fictícia, parado no degrau 3, para você ver o que falta para o 4.
+- **[Conferidor do exemplo](exemplos/resumo-de-pedidos/conferir.py)**: compara o resumo com os dados e escreve, em português, "OK" ou "FALHOU" em cada item. Para a sua tarefa, a IA escreve outro.
+- **[Testes do kit](tests)**: conferem se o teste dos degraus, o conferidor do exemplo e a rotina funcionam, usando uma IA de mentira.
+
 ---
 
 ## Instalação técnica
