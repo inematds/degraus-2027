@@ -34,6 +34,13 @@ Lee el repositorio https://github.com/inematds/degraus-2027 (README.es.md, ESCAD
 - El kit verifica que haya evidencia. La calidad del trabajo y la exactitud de tus anotaciones quedan a tu criterio.
 - Para programar la tarea, sigue el paso 5 del playbook.
 
+## Cuánto cuesta
+
+La guía y el kit son gratis. Para que la IA haga la tarea, necesitas Claude Code o Codex, con la suscripción a Claude o ChatGPT: consulta el precio en el sitio oficial. El kit no cobra por uso, pero cada ejecución de la IA gasta un poco del límite de tu plan.
+
+- **🧠 IA:** Hace tu tarea en la carpeta, escribe el verificador y trabaja sola a la hora programada. Todo eso gasta el límite de tu plan.
+- **⚙️ Programa, sin IA:** Crea la carpeta, registra las ejecuciones, revisa la prueba, prueba la alarma y te dice el escalón. Se ejecuta en tu computadora y no gasta IA.
+
 ## Qué incluye el kit
 
 Este kit te ayuda a pasar de copiar y pegar a dejar que la IA haga una tarea tuya por su cuenta, un escalón a la vez, y a comprobar si de verdad subiste. Para eso, recibes lo siguiente:

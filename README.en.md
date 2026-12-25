@@ -34,6 +34,13 @@ Read the repository at https://github.com/inematds/degraus-2027 (README.en.md, E
 - The kit can’t judge the quality of the work or spot mistakes in your log.
 - You set up the schedule yourself in step 5 of the playbook.
 
+## How much it costs
+
+The guide and the kit are free. For the AI to do the task, you need Claude Code or Codex, with a Claude or ChatGPT subscription: check the price on the official website. The kit doesn't charge for use, but each AI run uses a bit of your plan's limit.
+
+- **🧠 AI:** Does your task in the folder, writes the checker, and works on its own at the scheduled time. All of this uses your plan's limit.
+- **⚙️ Software, no AI:** Creates the folder, logs the runs, checks the evidence, tests the alarm, and tells you the step. It runs on your computer and doesn't use any AI.
+
 ## What’s in the kit
 
 This kit helps you take a task from copying and pasting to having the AI handle it on its own, one step at a time, and see when you’ve moved up. Here’s what you get:

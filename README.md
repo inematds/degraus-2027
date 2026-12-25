@@ -34,6 +34,13 @@ Leia o repositório https://github.com/inematds/degraus-2027 (o README, a ESCADA
 - Não julga se o trabalho ficou bom, nem descobre se você anotou errado no diário.
 - Não agenda nada sozinho. A agenda é o passo 5 do playbook.
 
+## Quanto custa
+
+O guia e o kit são gratuitos. Para a IA fazer a tarefa, você precisa do Claude Code ou do Codex, com a assinatura do Claude ou do ChatGPT: confira o preço no site oficial. O kit não cobra por uso, mas cada rodada da IA gasta um pouco do limite do seu plano.
+
+- **🧠 IA:** Faz a sua tarefa na pasta, escreve o conferidor e trabalha sozinha no horário marcado. Tudo isso gasta o limite do seu plano.
+- **⚙️ Programa, sem IA:** Cria a pasta, anota as rodadas, confere a prova, testa o alarme e diz o degrau. Roda no seu computador e não gasta IA.
+
 ## O que vem no kit
 
 Este kit serve para levar uma tarefa sua do copiar e colar até a IA fazer sozinha, um degrau por vez, sabendo em cada um se você subiu mesmo. Para isso, você recebe:
